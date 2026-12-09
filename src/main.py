@@ -8,40 +8,52 @@ Description: Initializes the application, configures the global UI theme,
 import customtkinter as ctk
 import sys
 import os
-# Adds the 'src' directory to the system path.
-# This ensures that imports like 'from views.main_menu import MainMenu' 
-# work regardless of where the script is executed from.
+
 sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
+
+from views.login_view import LoginView
+
 def setup_app_theme():
-    """
-    Configures the global appearance and color theme.
-    Centralizing this ensures a consistent look and feel across all views.
-    """
-    # Set to "Dark" mode for a modern, distraction-free study environment
-    ctk.set_appearance_mode("Dark")  
-    # Set the accent color theme
-    ctk.set_default_color_theme("blue")  
-def main():
-    """Main execution function. Sets up the root window and starts the event loop."""
-    setup_app_theme()
-    
-    # Initialize the main application window (The Root View)
-    app = ctk.CTk()
-    app.title("Athens - Student Productivity Hub")
-    
-    # Set initial size and minimum size to ensure UI elements don't overlap on resize
-    app.geometry("1000x700")
-    app.minsize(800, 600)
-    
- 
-    welcome_label = ctk.CTkLabel(
-        app, 
-        text="Welcome to Athens\nSystem Initialized Successfully.", 
-        font=ctk.CTkFont(size=28, weight="bold")
-    )
-    welcome_label.pack(padx=20, pady=20, expand=True)
-    
-    # Start the UI event loop (keeps the window open and listening for clicks/keys)
-    app.mainloop()
+    ctk.set_appearance_mode("Dark")
+    ctk.set_default_color_theme("blue")
+
+class AthensApp(ctk.CTk):
+    def __init__(self):
+        super().__init__()
+        self.title("Athens - Student Productivity Hub")
+        self.geometry("1000x700")
+        self.minsize(800, 600)
+        
+        self.current_user = None
+        self.show_login_screen()
+
+    def show_login_screen(self):
+        # Clears the window and shows the Login View.
+        for widget in self.winfo_children():
+            widget.destroy()
+        
+        # Pass the handle_dashboard method as a callback
+        self.login_frame = LoginView(self, on_login_success=self.handle_login_success)
+
+    def handle_login_success(self, user):
+        # Called by the LoginView when authentication is successful.
+        self.current_user = user
+        self.show_role_based_dashboard()
+
+    def show_role_based_dashboard(self):
+        # Demonstrates Polymorphism: The UI adapts based on the User object.
+        for widget in self.winfo_children():
+            widget.destroy()
+            
+        # Get data from the user object (Polymorphism in action!)
+        dashboard_data = self.current_user.get_dashboard_data()
+        
+        ctk.CTkLabel(self, text=dashboard_data["welcome_msg"], font=ctk.CTkFont(size=28, weight="bold")).pack(pady=40)
+        ctk.CTkLabel(self, text=f"Role: {self.current_user.role}", font=ctk.CTkFont(size=18)).pack(pady=10)
+        
+        ctk.CTkButton(self, text="Logout", command=self.show_login_screen, width=150).pack(pady=20)
+
 if __name__ == "__main__":
-    main()
+    setup_app_theme()
+    app = AthensApp()
+    app.mainloop()
