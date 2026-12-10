@@ -6,11 +6,10 @@ from controllers.auth_controller import AuthController
 
 class LoginView(ctk.CTkFrame):
     def __init__(self, master, on_login_success):
-        super().__init__(master)
+        super().__init__(master,width=400, height=450, corner_radius=10)
         self.auth_controller = AuthController()
         self.on_login_success = on_login_success # Callback function
 
-        self.grid(row=0, column=0, sticky="nsew")
         self._build_ui()
 
     def _build_ui(self):

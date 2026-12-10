@@ -12,6 +12,8 @@ import os
 sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
 
 from views.login_view import LoginView
+from views.student_dashboard import StudentDashboard
+from views.deck_editor import DeckEditor
 
 def setup_app_theme():
     ctk.set_appearance_mode("Dark")
@@ -25,6 +27,7 @@ class AthensApp(ctk.CTk):
         self.minsize(800, 600)
         
         self.current_user = None
+        self.current_deck = None
         self.show_login_screen()
 
     def show_login_screen(self):
@@ -34,24 +37,34 @@ class AthensApp(ctk.CTk):
         
         # Pass the handle_dashboard method as a callback
         self.login_frame = LoginView(self, on_login_success=self.handle_login_success)
+        # relx=0.5 and rely=0.5 means "50% across, 50% down"
+        # anchor="center" means "use the center of the frame as the pivot point"
+        self.login_frame.place(relx=0.5, rely=0.5, anchor="center")
 
     def handle_login_success(self, user):
         # Called by the LoginView when authentication is successful.
         self.current_user = user
-        self.show_role_based_dashboard()
+        if user.role == "Admin":
+            self.show_admin_placeholder() 
+        else:
+            self.show_student_dashboard()
 
-    def show_role_based_dashboard(self):
-        # Demonstrates Polymorphism: The UI adapts based on the User object.
+    def show_student_dashboard(self):
         for widget in self.winfo_children():
             widget.destroy()
-            
-        # Get data from the user object (Polymorphism in action!)
-        dashboard_data = self.current_user.get_dashboard_data()
-        
-        ctk.CTkLabel(self, text=dashboard_data["welcome_msg"], font=ctk.CTkFont(size=28, weight="bold")).pack(pady=40)
-        ctk.CTkLabel(self, text=f"Role: {self.current_user.role}", font=ctk.CTkFont(size=18)).pack(pady=10)
-        
-        ctk.CTkButton(self, text="Logout", command=self.show_login_screen, width=150).pack(pady=20)
+        self.dashboard_frame = StudentDashboard(self, self.current_user, on_logout=self.show_login_screen)
+
+    def show_deck_editor(self, deck):
+        self.current_deck = deck
+        for widget in self.winfo_children():
+            widget.destroy()
+        self.editor_frame = DeckEditor(self, deck, on_back=self.show_student_dashboard)
+
+    def show_admin_placeholder(self):
+        for widget in self.winfo_children():
+            widget.destroy()
+        ctk.CTkLabel(self, text="Admin Dashboard (Coming Day 5)", font=ctk.CTkFont(size=28)).pack(pady=40)
+        ctk.CTkButton(self, text="Logout", command=self.show_login_screen).pack(pady=20)
 
 if __name__ == "__main__":
     setup_app_theme()
