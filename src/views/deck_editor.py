@@ -33,6 +33,10 @@ class DeckEditor(ctk.CTkFrame):
         self.add_btn = ctk.CTkButton(self.add_frame, text="Add Card", command=self._add_card)
         self.add_btn.pack(side="left", padx=10)
 
+        # Added an error label to show validation messages to the user
+        self.error_label = ctk.CTkLabel(self, text="", text_color="red")
+        self.error_label.pack(pady=5)
+
         # Cards List (Scrollable)
         self.scroll_frame = ctk.CTkScrollableFrame(self, width=700, height=400)
         self.scroll_frame.pack(pady=20, fill="both", expand=True)
@@ -48,7 +52,12 @@ class DeckEditor(ctk.CTkFrame):
         for widget in self.scroll_frame.winfo_children():
             widget.destroy()
             
-        cards = self.deck.get_cards()
+        try:
+            current_deck = self.deck_controller.get_deck_by_id(self.deck.id)
+            cards = current_deck.get_cards()
+        except ValueError:
+            cards = []
+
         if not cards:
             ctk.CTkLabel(self.scroll_frame, text="No cards in this deck yet.").pack(pady=20)
             return
@@ -70,6 +79,8 @@ class DeckEditor(ctk.CTkFrame):
     def _add_card(self):
         front = self.front_entry.get().strip()
         back = self.back_entry.get().strip()
+
+        self.error_label.configure(text="")
         
         try:
             self.deck_controller.add_card_to_deck(self.deck.id, front, back)
@@ -78,7 +89,8 @@ class DeckEditor(ctk.CTkFrame):
             self.back_entry.delete(0, "end")
             self.refresh_cards_list()
         except ValueError as e:
-            print(e) # Show UI error in a full implementation
+            # Show the error on the UI instead of just printing to console
+            self.error_label.configure(text=str(e))
 
     def delete_card(self, card):
         self.deck_controller.delete_card_from_deck(self.deck.id, card.id)

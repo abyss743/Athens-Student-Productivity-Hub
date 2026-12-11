@@ -1,0 +1,23 @@
+[
+    {
+        "id": "bf3d0097-6e69-43bb-a261-39a37941c15b",
+        "name": "test",
+        "cards": [
+            {
+                "id": "00a5c612-be19-4300-bc95-78bee0cccb47",
+                "front": "what",
+                "back": "idk"
+            },
+            {
+                "id": "cae539b9-1bad-46de-a194-e6a32e43b47d",
+                "front": "why",
+                "back": "who"
+            },
+            {
+                "id": "5a626ca4-ae27-4b63-b20e-361cae853756",
+                "front": "sda",
+                "back": "ddd"
+            }
+        ]
+    }
+]

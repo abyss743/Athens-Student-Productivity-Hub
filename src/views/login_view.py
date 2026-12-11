@@ -19,9 +19,12 @@ class LoginView(ctk.CTkFrame):
 
         self.username_entry = ctk.CTkEntry(self, placeholder_text="Username", width=300)
         self.username_entry.pack(pady=10)
+        self.username_entry.bind("<Return>", lambda event: self._handle_login())
+
 
         self.password_entry = ctk.CTkEntry(self, placeholder_text="Password", show="*", width=300)
         self.password_entry.pack(pady=10)
+        self.password_entry.bind("<Return>", lambda event: self._handle_login())
 
         self.login_btn = ctk.CTkButton(self, text="Login", command=self._handle_login, width=300)
         self.login_btn.pack(pady=20)

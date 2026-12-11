@@ -11,7 +11,6 @@ class StudentDashboard(ctk.CTkFrame):
         self.on_logout = on_logout
         self.deck_controller = DeckController()
         
-        self.grid(row=0, column=0, sticky="nsew")
         self._build_ui()
 
     def _build_ui(self):
@@ -61,8 +60,16 @@ class StudentDashboard(ctk.CTkFrame):
 
         ctk.CTkLabel(row, text=f"{deck.name} ({len(deck.get_cards())} cards)", font=ctk.CTkFont(size=16)).pack(side="left", padx=20, pady=10)
         
+        # QUIZ BUTTON
+        ctk.CTkButton(row, text="Quiz", fg_color="green", command=lambda d=deck: self.start_quiz(d)).pack(side="right", padx=5)
+        
         ctk.CTkButton(row, text="Open", command=lambda d=deck: self.open_deck(d)).pack(side="right", padx=5)
         ctk.CTkButton(row, text="Delete", fg_color="red", command=lambda d=deck: self.delete_deck(d)).pack(side="right", padx=5)
+
+    def start_quiz(self, deck):
+        """Callback to start the quiz. Handled by main.py."""
+        if hasattr(self.master, 'start_quiz'):
+            self.master.start_quiz(deck)
 
     def _create_new_deck(self):
         name = self.new_deck_entry.get().strip()

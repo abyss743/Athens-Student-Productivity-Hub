@@ -13,7 +13,9 @@ sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
 
 from views.login_view import LoginView
 from views.student_dashboard import StudentDashboard
+from views.admin_dashboard import AdminDashboard
 from views.deck_editor import DeckEditor
+from views.quiz_view import QuizView
 
 def setup_app_theme():
     ctk.set_appearance_mode("Dark")
@@ -45,7 +47,7 @@ class AthensApp(ctk.CTk):
         # Called by the LoginView when authentication is successful.
         self.current_user = user
         if user.role == "Admin":
-            self.show_admin_placeholder() 
+            self.show_admin_dashboard() 
         else:
             self.show_student_dashboard()
 
@@ -53,18 +55,27 @@ class AthensApp(ctk.CTk):
         for widget in self.winfo_children():
             widget.destroy()
         self.dashboard_frame = StudentDashboard(self, self.current_user, on_logout=self.show_login_screen)
+        # Packs the frame to fill the window
+        self.dashboard_frame.pack(fill="both", expand=True)
+    def start_quiz(self, deck):
+        # Starts the quiz for a specific deck.
+        for widget in self.winfo_children():
+            widget.destroy()
+        self.quiz_frame = QuizView(self, deck, on_finish=self.show_student_dashboard)
+        self.quiz_frame.pack(fill="both", expand=True)
 
     def show_deck_editor(self, deck):
         self.current_deck = deck
         for widget in self.winfo_children():
             widget.destroy()
         self.editor_frame = DeckEditor(self, deck, on_back=self.show_student_dashboard)
+        self.editor_frame.pack(fill="both", expand=True)
 
-    def show_admin_placeholder(self):
+    def show_admin_dashboard(self):
         for widget in self.winfo_children():
             widget.destroy()
-        ctk.CTkLabel(self, text="Admin Dashboard (Coming Day 5)", font=ctk.CTkFont(size=28)).pack(pady=40)
-        ctk.CTkButton(self, text="Logout", command=self.show_login_screen).pack(pady=20)
+        self.admin_frame = AdminDashboard(self, self.current_user, on_logout=self.show_login_screen)
+        self.admin_frame.pack(fill="both", expand=True)
 
 if __name__ == "__main__":
     setup_app_theme()

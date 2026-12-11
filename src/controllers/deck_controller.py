@@ -72,6 +72,13 @@ class DeckController:
     def get_all_decks(self) -> list[Deck]:
         # READ: Returns all decks.
         return self.decks
+    
+    def get_deck_by_id(self, deck_id: str) -> Deck:
+        # FIX: Returns the most up-to-date version of a deck from memory.
+        for deck in self.decks:
+            if deck.id == deck_id:
+                return deck
+        raise ValueError("Deck not found.")
 
     def delete_deck(self, deck_id: str) -> None:
         # DELETE: Removes a deck.
@@ -81,6 +88,9 @@ class DeckController:
     def add_card_to_deck(self, deck_id: str, front: str, back: str) -> None:
         # CREATE: Adds a card to a specific deck.
         # Validate using the Tuple rules
+        if not front.strip() or not back.strip():
+            raise ValueError("Question and Answer cannot be blank.")
+        
         if len(front) > self.VALIDATION_RULES[0]:
             raise ValueError(f"Front text cannot exceed {self.VALIDATION_RULES[0]} characters.")
         if len(back) > self.VALIDATION_RULES[1]:
