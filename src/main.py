@@ -16,6 +16,7 @@ from views.student_dashboard import StudentDashboard
 from views.admin_dashboard import AdminDashboard
 from views.deck_editor import DeckEditor
 from views.quiz_view import QuizView
+from views.tasks_view import TasksView
 
 def setup_app_theme():
     ctk.set_appearance_mode("Dark")
@@ -76,6 +77,11 @@ class AthensApp(ctk.CTk):
             widget.destroy()
         self.admin_frame = AdminDashboard(self, self.current_user, on_logout=self.show_login_screen)
         self.admin_frame.pack(fill="both", expand=True)
+    def show_tasks_view(self):
+        for widget in self.winfo_children():
+            widget.destroy()
+        self.tasks_frame = TasksView(self, on_back=self.show_student_dashboard)
+        self.tasks_frame.pack(fill="both", expand=True)
 
 if __name__ == "__main__":
     setup_app_theme()

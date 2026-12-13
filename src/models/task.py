@@ -17,6 +17,14 @@ class Task:
     @property
     def title(self) -> str:
         return self._title
+    
+    @property
+    def id(self) -> str:
+        return self._id
+
+    @property
+    def due_date(self) -> str:
+        return self._due_date
 
     @property
     def is_completed(self) -> bool:
