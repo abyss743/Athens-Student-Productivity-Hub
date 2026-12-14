@@ -15,6 +15,13 @@ class QuizView(ctk.CTkFrame):
         self.deck_controller = DeckController()
         self.deck = self.deck_controller.get_deck_by_id(deck.id)
 
+        # Prevent starting a quiz on an empty deck
+        if len(self.deck.get_cards()) == 0:
+            ctk.CTkLabel(self, text="This deck is empty! Add cards first.", 
+                         font=ctk.CTkFont(size=24, weight="bold")).pack(pady=40)
+            ctk.CTkButton(self, text="Go Back", command=self.on_finish).pack(pady=20)
+            return # Stop the rest of the UI from loading
+
         self.quiz_controller = QuizController(self.deck)
         # Guard flag to prevent double-submission
         self._answered = False

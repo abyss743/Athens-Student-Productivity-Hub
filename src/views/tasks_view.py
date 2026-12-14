@@ -63,6 +63,10 @@ class TasksView(ctk.CTkFrame):
         title = self.title_entry.get()
         date = self.date_entry.get()
         self.error_label.configure(text="")
+        import re
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", date):
+            self.error_label.configure(text="Invalid date format. Please use YYYY-MM-DD.")
+            return
 
         try:
             self.task_controller.create_task(title, date)
