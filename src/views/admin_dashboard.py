@@ -40,6 +40,9 @@ class AdminDashboard(ctk.CTkFrame):
         card.pack(fill="x", pady=5, padx=10)
         ctk.CTkLabel(card, text=title, font=ctk.CTkFont(size=16)).pack(side="left", padx=20, pady=15)
         ctk.CTkLabel(card, text=str(value), font=ctk.CTkFont(size=20, weight="bold"), text_color="#1f6aa5").pack(side="right", padx=20, pady=15)
+    def start_quiz(self, deck):
+        if hasattr(self.master, 'start_quiz'):
+            self.master.start_quiz(deck)
 
     def _calculate_system_stats(self) -> dict:
         # Reads JSON files to calculate stats. Uses Exception Handling for robustness.

@@ -5,7 +5,8 @@ from models.deck import Deck
 from models.card import Card
 
 class DeckController:
-    def __init__(self):
+    def __init__(self,username: str):
+        self.username = username
         self.decks_file = "data/decks.json"
         self.decks: list[Deck] = []
         
@@ -27,13 +28,15 @@ class DeckController:
                     json.dump([], file, indent=4)
             except IOError as e:
                 print(f"Critical Error: Could not create decks file. {e}")
+            
 
     def load_decks(self) -> None:
         # Reads decks from JSON with robust exception handling.
         try:
             with open(self.decks_file, 'r') as file:
                 data = json.load(file)
-                self.decks = [Deck.from_dict(deck_data) for deck_data in data]
+                # FILTER THE DATA:
+                self.decks = [Deck.from_dict(d) for d in data if d.get("owner") == self.username]
         except FileNotFoundError:
             print("Error: Decks file not found. Starting fresh.")
             self.decks = []
@@ -64,7 +67,7 @@ class DeckController:
         if not name.strip():
             raise ValueError("Deck name cannot be empty.")
         
-        new_deck = Deck(name=name)
+        new_deck = Deck(name=name, owner=self.username)
         self.decks.append(new_deck)
         self.modified_deck_ids.add(new_deck.id) # Track change using Set
         return new_deck

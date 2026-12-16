@@ -8,10 +8,11 @@ from models.card import Card
 class Deck:
     #A collection of Card objects, representing a study topic.
 
-    def __init__(self, name: str, deck_id: str = None):
-        """Initializes a new Deck instance."""
+    def __init__(self, name: str, owner:str, deck_id: str = None):
+        # Initializes a new Deck instance.
         self._id = deck_id if deck_id else str(uuid.uuid4())
         self._name = name
+        self._owner = owner
         self._cards: List[Card] = []  # List to hold Card objects
 
     # --- Public Getters and Setters ---
@@ -55,13 +56,14 @@ class Deck:
         return {
             "id": self._id,
             "name": self._name,
+            "owner": self._owner,
             "cards": [card.to_dict() for card in self._cards]
         }
 
     @staticmethod
     def from_dict(data: Dict) -> 'Deck':
         # Deserializes a dictionary back into a Deck object.
-        deck = Deck(name=data["name"], deck_id=data["id"])
+        deck = Deck(name=data["name"], owner=data["owner"], deck_id=data["id"])
         for card_data in data["cards"]:
             deck.add_card(Card.from_dict(card_data))
         return deck

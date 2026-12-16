@@ -5,8 +5,13 @@
         "role": "Admin"
     },
     {
-        "username": "student",
+        "username": "ivan",
         "password_hash": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
+        "role": "Student"
+    },
+    {
+        "username": "random",
+        "password_hash": "264c8c381bf16c982a4e59b0dd4c6f7808c51a05f64c35db42cc78a2a72875bb",
         "role": "Student"
     }
 ]

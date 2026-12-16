@@ -5,10 +5,10 @@ import customtkinter as ctk
 from controllers.task_controller import TaskController
 
 class TasksView(ctk.CTkFrame):
-    def __init__(self, master, on_back):
+    def __init__(self, master,user, on_back):
         super().__init__(master)
         self.on_back = on_back
-        self.task_controller = TaskController()
+        self.task_controller = TaskController(user.username)
         self._build_ui()
         self.refresh_tasks_list()
 

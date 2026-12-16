@@ -8,10 +8,11 @@ from datetime import datetime
 class Task:
     # A single task with a title, due date, and completion status.
 
-    def __init__(self, title: str, due_date: str, is_completed: bool = False, task_id: str = None):
+    def __init__(self, title: str, due_date: str,owner: str, is_completed: bool = False, task_id: str = None):
         self._id = task_id if task_id else str(uuid.uuid4())
         self._title = title
         self._due_date = due_date
+        self._owner = owner
         self._is_completed = is_completed
 
     @property
@@ -51,6 +52,7 @@ class Task:
         return {
             "id": self._id,
             "title": self._title,
+            "owner": self._owner,
             "due_date": self._due_date,
             "is_completed": self._is_completed
         }
@@ -61,6 +63,7 @@ class Task:
         return Task(
             title=data["title"],
             due_date=data["due_date"],
+            owner=data["owner"],
             is_completed=data["is_completed"],
             task_id=data["id"]
         )

@@ -8,24 +8,24 @@ from typing import Dict
 class Card:
     # A single flash card which contains front(the question) and back(the answer)"
     def __init__(self,front: str, back: str, card_id: str = None):
-        "initializes a new card instance"
+        # initializes a new card instance
         #generating a uniquie id if uuid is not provided
         self._id = card_id if card_id else str(uuid.uuid4())
         self._front = front
         self._back = back
     @property
     def id(self) -> str:
-        """Public getter for the card ID."""
+        # Public getter for the card ID.
         return self._id
 
     @property
     def front(self) -> str:
-        """Public getter for the front text."""
+        # Public getter for the front text.
         return self._front
 
     @property
     def back(self) -> str:
-        """Public getter for the back text."""
+        # Public getter for the back text.
         return self._back
     # --- Public Methods ---
 

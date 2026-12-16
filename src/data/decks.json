@@ -1,22 +1,13 @@
 [
     {
-        "id": "bf3d0097-6e69-43bb-a261-39a37941c15b",
-        "name": "test",
+        "id": "eb2c690e-0078-4bd1-be70-9d8d53e4f952",
+        "name": "test1",
+        "owner": "ivan",
         "cards": [
             {
-                "id": "00a5c612-be19-4300-bc95-78bee0cccb47",
-                "front": "what",
-                "back": "idk"
-            },
-            {
-                "id": "cae539b9-1bad-46de-a194-e6a32e43b47d",
-                "front": "why",
-                "back": "who"
-            },
-            {
-                "id": "5a626ca4-ae27-4b63-b20e-361cae853756",
-                "front": "sda",
-                "back": "ddd"
+                "id": "8b150c7a-6b04-4b05-a831-afc1c04b337d",
+                "front": "abc",
+                "back": "123"
             }
         ]
     }

@@ -6,13 +6,13 @@ from controllers.quiz_controller import QuizController
 from controllers.deck_controller import DeckController
 
 class QuizView(ctk.CTkFrame):
-    def __init__(self, master, deck, on_finish):
+    def __init__(self, master, deck,user, on_finish):
         super().__init__(master)
         self.deck = deck
         self.on_finish = on_finish
 
         # Pulls a FRESH deck from the controller so cards/total are always accurate.
-        self.deck_controller = DeckController()
+        self.deck_controller = DeckController(user.username)
         self.deck = self.deck_controller.get_deck_by_id(deck.id)
 
         # Prevent starting a quiz on an empty deck

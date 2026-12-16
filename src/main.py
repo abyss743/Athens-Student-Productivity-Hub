@@ -62,14 +62,14 @@ class AthensApp(ctk.CTk):
         # Starts the quiz for a specific deck.
         for widget in self.winfo_children():
             widget.destroy()
-        self.quiz_frame = QuizView(self, deck, on_finish=self.show_student_dashboard)
+        self.quiz_frame = QuizView(self, deck,self.current_user, on_finish=self.show_student_dashboard)
         self.quiz_frame.pack(fill="both", expand=True)
 
     def show_deck_editor(self, deck):
         self.current_deck = deck
         for widget in self.winfo_children():
             widget.destroy()
-        self.editor_frame = DeckEditor(self, deck, on_back=self.show_student_dashboard)
+        self.editor_frame = DeckEditor(self, deck,self.current_user, on_back=self.show_student_dashboard)
         self.editor_frame.pack(fill="both", expand=True)
 
     def show_admin_dashboard(self):
@@ -77,10 +77,11 @@ class AthensApp(ctk.CTk):
             widget.destroy()
         self.admin_frame = AdminDashboard(self, self.current_user, on_logout=self.show_login_screen)
         self.admin_frame.pack(fill="both", expand=True)
+
     def show_tasks_view(self):
         for widget in self.winfo_children():
             widget.destroy()
-        self.tasks_frame = TasksView(self, on_back=self.show_student_dashboard)
+        self.tasks_frame = TasksView(self,self.current_user, on_back=self.show_student_dashboard)
         self.tasks_frame.pack(fill="both", expand=True)
 
 if __name__ == "__main__":

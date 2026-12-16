@@ -58,3 +58,29 @@ class AuthController:
                     raise ValueError("Incorrect password.")
                     
         raise ValueError("User not found.")
+    def register_user(self, username: str, password: str) -> None:
+        # Registers a new Student user.
+        if not username.strip() or not password.strip():
+            raise ValueError("Username and password cannot be empty.")
+            
+        users_data = self.load_users()
+        
+        # Check if user already exists
+        for user in users_data:
+            if user["username"] == username:
+                raise ValueError("Username already exists.")
+                
+        # Create new student
+        new_user = {
+            "username": username,
+            "password_hash": User.hash_password(password),
+            "role": "Student"
+        }
+        
+        users_data.append(new_user)
+        
+        try:
+            with open(self.users_file, 'w') as file:
+                json.dump(users_data, file, indent=4)
+        except IOError as e:
+            raise IOError(f"Could not save new user: {e}")

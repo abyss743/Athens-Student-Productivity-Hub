@@ -5,11 +5,11 @@ import customtkinter as ctk
 from controllers.deck_controller import DeckController
 
 class DeckEditor(ctk.CTkFrame):
-    def __init__(self, master, deck, on_back):
+    def __init__(self, master, deck,user, on_back):
         super().__init__(master)
         self.deck = deck
         self.on_back = on_back
-        self.deck_controller = DeckController()
+        self.deck_controller = DeckController(user.username)
         
         self.grid(row=0, column=0, sticky="nsew")
         self._build_ui()
